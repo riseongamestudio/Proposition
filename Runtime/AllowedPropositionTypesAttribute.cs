@@ -1,7 +1,7 @@
 ﻿using System;
-using RiseOn.Serializables;
+using RiseOn.Serialization;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     /// <summary>
     /// Restricts every proposition below a field, including referenced holders.<br/>
     /// List structural nodes explicitly, or include a marker shared by the allowed nodes.

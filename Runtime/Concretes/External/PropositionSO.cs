@@ -1,11 +1,11 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     /// <summary>
     /// Keeps a proposition in an asset, so trees in any scene can share it through <see cref="PropositionExternal"/>.
     /// </summary>
-    [CreateAssetMenu(menuName = nameof(RiseOn) + "/" + nameof(Propositions) + "/" + nameof(PropositionSO))]
+    [CreateAssetMenu(menuName = nameof(RiseOn) + "/" + nameof(Proposition) + "/" + nameof(PropositionSO))]
     public class PropositionSO : ScriptableObject, IProposition {
         [SerializeReference, HideLabel]
         internal IProposition proposition;

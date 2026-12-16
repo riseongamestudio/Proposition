@@ -47,8 +47,8 @@ internal static class TransientPickerFixture {
         var view = ActualView.GetValue(host) as EditorWindow;
         if (view == null) return;
         var name = view.GetType().FullName;
-        if (name != "RiseOn.Utils.Editor.SearchWindow.ChoiceSearchWindow" &&
-            name != "RiseOn.Utils.Editor.SearchWindow.SearchListWindow") return;
+        if (name != "RiseOn.Core.Editor.SearchWindow.ChoiceSearchWindow" &&
+            name != "RiseOn.Core.Editor.SearchWindow.SearchListWindow") return;
         // EditorWindow creates its empty container before assigning HostView.actualView,
         // then assigns rootView and calls native Show. Prevent persistence before that call.
         var candidates = new List<UnityEngine.Object>();
@@ -61,8 +61,8 @@ internal static class TransientPickerFixture {
             var pendingView = ActualView.GetValue(item) as EditorWindow;
             if (pendingView == null) continue;
             var pendingName = pendingView.GetType().FullName;
-            if (pendingName != "RiseOn.Utils.Editor.SearchWindow.ChoiceSearchWindow" &&
-                pendingName != "RiseOn.Utils.Editor.SearchWindow.SearchListWindow")
+            if (pendingName != "RiseOn.Core.Editor.SearchWindow.ChoiceSearchWindow" &&
+                pendingName != "RiseOn.Core.Editor.SearchWindow.SearchListWindow")
                 throw new InvalidOperationException("Unrelated unparented editor window.");
             pending++;
         }

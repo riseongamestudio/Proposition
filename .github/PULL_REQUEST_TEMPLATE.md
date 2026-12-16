@@ -1,12 +1,12 @@
-## Thay đổi
+## Changes
 
-Tác giả nêu hành vi, người dùng bị ảnh hưởng và mức semver.
+Describe the behavior, affected users and SemVer impact.
 
-## Kiểm
+## Validation
 
-- [ ] Tác giả ghi `[Unreleased]` và migration API/data khi cần; không giữ shim.
-- [ ] Reviewer kiểm luật code, lỗi SDK, accessibility và điểm mở rộng theo CONTRIBUTING.
-- [ ] Tác giả kiểm BOM/CRLF/EOF, asmdef/Odin, GUID, dependency và docs bằng tooling đã pin.
-- [ ] Tác giả lưu log no-Odin và Odin Editor/Android/iOS; ghi rõ kiểm còn thiếu.
-- [ ] Người sửa UI có ảnh/thao tác ở 300–360px và khoảng 700px; người sửa native có kiểm đúng thiết bị/build.
-- [ ] Người tạo commit chỉ stage file thuộc phần việc; người phát hành kiểm pin đã có trên remote trước tag.
+- [ ] Record `[Unreleased]` and API/data migration when required; retain no compatibility shim.
+- [ ] Review code rules, SDK errors, accessibility and extension contracts against CONTRIBUTING.
+- [ ] Check BOM/CRLF/EOF, asmdef/Odin constraints, GUIDs, dependencies and documentation with the pinned tooling.
+- [ ] Retain no-Odin and Odin Editor/Android/iOS logs; identify missing checks explicitly.
+- [ ] Include UI captures and interaction at 300-360px and approximately 700px where relevant; include native build/device evidence where required.
+- [ ] Stage only files within the assigned scope; verify the tooling pin is public before tagging.

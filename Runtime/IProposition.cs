@@ -1,4 +1,4 @@
-﻿namespace RiseOn.Propositions {
+﻿namespace RiseOn.Proposition {
     public interface IProposition {
         bool Evaluate();
     }

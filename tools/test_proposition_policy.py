@@ -30,9 +30,9 @@ def main():
     for filename, folder in [('PolicyTarget.cs', 'Runtime'), ('PropositionPolicyProbe.cs', 'Editor')]:
         shutil.copy2(repo / 'tools/fixtures~' / filename, snapshot / folder / filename)
     # The fixture runs inside the copied Editor assembly to inspect internal tree state.
-    asmdef = snapshot / 'Editor/RiseOn.Propositions.Editor.asmdef'
+    asmdef = snapshot / 'Editor/RiseOn.Proposition.Editor.asmdef'
     assembly = json.loads(asmdef.read_bytes())
-    assembly['references'].append('RiseOn.Utils.Editor')
+    assembly['references'].append('RiseOn.Core.Editor')
     asmdef.write_bytes(json.dumps(assembly, indent=4).encode())
     assets = project / 'Assets'
     (assets / 'Editor').mkdir(parents=True, exist_ok=True)
@@ -47,9 +47,9 @@ def main():
         (settings / 'ProjectSettings.asset').write_bytes(b"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 28\n  companyName: RiseOn\n  productName: Proposition Policy Probe\n  scriptingDefineSymbols:\n    Android: ODIN_INSPECTOR\n    Standalone: ODIN_INSPECTOR\n    iPhone: ODIN_INSPECTOR\n")
     (settings / 'ProjectVersion.txt').write_bytes(b'm_EditorVersion: 6000.3.19f1\n')
     manifest = {'dependencies': {
-        'com.riseon.propositions': 'file:' + snapshot.as_posix(),
-        'com.riseon.serializables': 'file:' + args.serializables.resolve().as_posix(),
-        'com.riseon.utils': 'file:' + args.utils.resolve().as_posix(),
+        'com.riseon.proposition': 'file:' + snapshot.as_posix(),
+        'com.riseon.serialization': 'file:' + args.serializables.resolve().as_posix(),
+        'com.riseon.core': 'file:' + args.utils.resolve().as_posix(),
         'com.unity.modules.imgui': '1.0.0',
         'com.unity.modules.uielements': '1.0.0',
         'com.unity.nuget.newtonsoft-json': '3.2.1',
@@ -60,7 +60,7 @@ def main():
     for method in methods:
         command = [str(args.unity), '-batchmode', '-nographics', '-quit', '-projectPath', str(project),
                    '-logFile', str(output / (method + '.log')), '-executeMethod',
-                   'RiseOn.Propositions.Editor.PropositionPolicyProbe.' + method]
+                   'RiseOn.Proposition.Editor.PropositionPolicyProbe.' + method]
         started = time.monotonic()
         try:
             flags = command[1:]

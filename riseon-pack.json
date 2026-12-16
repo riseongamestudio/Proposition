@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "repository": "riseongamestudio/Propositions",
+  "repository": "riseongamestudio/Proposition",
   "packages": [
     {
-      "name": "com.riseon.propositions",
+      "name": "com.riseon.proposition",
       "path": ".",
-      "namespace": "RiseOn.Propositions"
+      "namespace": "RiseOn.Proposition"
     }
   ]
 }

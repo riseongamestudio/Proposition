@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Propositions.Editor {
+namespace RiseOn.Proposition.Editor {
     internal sealed class AllowedPropositionTypesDrawer : OdinAttributeDrawer<AllowedPropositionTypesAttribute> {
         protected override void DrawPropertyLayout(GUIContent label) {
             // Wrapper forwarding repeats the attribute; report the graph once at its declared root.

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     [Serializable, TypeRegistryItem("And")]
     public class ConnectiveAnd : IConnective {
         public bool Evaluate(IReadOnlyList<IProposition> operands) {
