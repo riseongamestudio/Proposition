@@ -11,6 +11,9 @@ namespace RiseOn.Proposition {
         [SerializeReference, HideLabel]
         internal IProposition proposition;
 
+        /// <summary>Returns the serialized proposition tree without exposing a setter.</summary>
+        public IProposition Proposition => proposition;
+
         public bool Evaluate() => proposition != null && proposition.Evaluate();
     }
 }

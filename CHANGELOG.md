@@ -5,6 +5,14 @@ Significant changes to Proposition are recorded here, following
 [Semantic Versioning](https://semver.org/). Historical entries retain the package,
 namespace and assembly names used by those releases.
 
+## [4.0.4] - 2026-12-18
+
+### Fixed
+
+- Restore the read-only `PropositionSO.Proposition` accessor consumed by Debug
+  5.0.6 and later. The serialized field, asset GUID and managed-reference
+  format remain unchanged.
+
 ## [4.0.3] - 2026-12-18
 
 ### Fixed
