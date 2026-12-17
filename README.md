@@ -46,7 +46,7 @@ not available through UPM; install it in the project first. If Odin is missing,
     }
   ],
   "dependencies": {
-    "com.riseon.proposition": "4.0.2"
+    "com.riseon.proposition": "4.0.3"
   }
 }
 ```
