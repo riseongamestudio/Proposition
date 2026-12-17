@@ -21,9 +21,9 @@ Package: `com.riseon.proposition`. Namespace: `RiseOn.Proposition`.
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | Unity Hub | Minimum version; also used for development |
+| Unity 6000.7.0f1 | Unity Hub | Minimum version; also used for development |
 | [Odin Inspector](https://odininspector.com) | Install separately from the Asset Store | Managed-reference type pickers, `[TypeRegistryItem]` and `[Required]` |
-| [`com.riseon.serialization`](https://github.com/riseongamestudio/Serialization#readme) 4.0.0 | Resolved from `package.json` | `SerRef`, `ListSerRef` and `SerObject` |
+| [`com.riseon.serialization`](https://github.com/riseongamestudio/Serialization#readme) 5.0.0 | Resolved from `package.json` | `SerRef`, `ListSerRef` and `SerObject` |
 
 Unity Package Manager resolves declared dependencies by version using the project's
 configured registries, including when this package is installed from Git. Odin is
@@ -46,7 +46,7 @@ not available through UPM; install it in the project first. If Odin is missing,
     }
   ],
   "dependencies": {
-    "com.riseon.proposition": "3.0.0"
+    "com.riseon.proposition": "4.0.0"
   }
 }
 ```

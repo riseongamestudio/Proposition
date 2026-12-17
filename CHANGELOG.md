@@ -7,6 +7,8 @@ namespace and assembly names used by those releases.
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
 ## [3.0.0] - 2026-12-16
 
 ### Changed
