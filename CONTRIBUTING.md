@@ -1,26 +1,25 @@
 # Contributing to Proposition
 
-Authors and reviewers follow the [RiseOn revision 1 rules](https://github.com/riseongamestudio/upm/blob/6d334afd277a72a5e6a8afefeaa502de2e718e6f/CONTRIBUTING.md). The launcher, lint and release callers are pinned to `6d334afd277a72a5e6a8afefeaa502de2e718e6f`. Update the SHA and digest only after reviewing the tooling diff.
-
-Use Python 3.11+. Run `python tools/riseon.py bootstrap`, then install the requirements at the returned path. The launcher verifies the SHA and digest before execution. Supply an existing exact-revision UPM clone with `--tooling-root <clone-upm>`. Verify bootstrap from a fresh copy without caches and verify the public pin before accepting CI.
+Authors and reviewers follow the [RiseOn rules](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/CONTRIBUTING.md). Python 3.11+ is required. Tooling is pinned to `3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1`; the launcher verifies its digest. Review tooling changes before updating each caller through the official updater. Verify public availability before release.
 
 ```text
+python tools/riseon.py bootstrap
 python tools/riseon.py check --all --worktree --repository riseongamestudio/Proposition
 python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Proposition
 ```
 
-Record behavior and migration instructions under `[Unreleased]`. Check links, dependencies, C# UTF-8 BOM/CRLF/no final newline, and preserve existing GUIDs. Review no-Odin and Odin Editor/Android/iOS logs from a [fresh sandbox](https://github.com/riseongamestudio/upm/blob/6d334afd277a72a5e6a8afefeaa502de2e718e6f/docs/sandbox.md). UI/native changes require relevant captures, interaction evidence or builds/device checks. Lint does not replace these checks.
+Record behavior, breaking API/data changes and the intended semantic version in the Unreleased changelog. Preserve published facts, asset GUIDs, C# byte conventions and Odin assembly boundaries. Do not add compatibility aliases. Lint does not replace real Inspector, callback, Undo or native acceptance.
 
-Follow the [release process](https://github.com/riseongamestudio/upm/blob/6d334afd277a72a5e6a8afefeaa502de2e718e6f/docs/standards/release.md): commit source first, verify dependency closure, and inspect a dry-run before authorized remote operations. Lint workflows are read-only and receive no secrets. Export-ignore keeps launchers, workflows and tooling configuration outside the package archive.
+Use disposable Unity 6000.7.0f1 or newer projects with the exact Core and Serialization dependency closure. Retain one required no-Odin/Odin Editor/Android/iOS result per applicable failure class, logs, XML and process receipts; explicitly list missing acceptance. Count changes require zero/positive boundary checks for both connective types. UI changes require narrow (300-360 px) and wide (about 700 px) rendered and interaction checks. Native changes require their declared build/device checks. Use the official hidden Unity launcher; never test in a game project or modify account settings.
 
-## Proposition tree policy fixtures
+## Policy fixtures
 
-Run the fixture with real Odin in a private copy under `D:/Temp`. The runner must not change source packages or game data. Supply the existing Sirenix directory, local Core and Serialization packages. The current package requires Serialization 4.0.0; the policy API originated in Serializables 2.1.0.
+The policy helper copies fixtures into disposable Runtime/Editor assemblies. Supply current packages explicitly:
 
 ```text
-python tools/test_proposition_policy.py --workdir D:/Temp/PropositionPolicyProbe --odin <Sirenix> --unity <Unity.exe> --utils <Core> --serializables <Serialization> --tooling <verified-upm> --player
+python tools/test_proposition_policy.py --workdir D:/Temp/PropositionPolicyProbe --odin <Sirenix> --unity <Unity.exe> --core <Core-package> --serialization <Serialization-package> --tooling <verified-UPM-root> --player
 ```
 
-Read `results.txt`, `picker-results.txt`, `player-results.txt`, logs and JSON receipts from that work directory. Fixtures cover PropertyTree/provider behavior, a real ChoiceSearchWindow and callbacks, Undo/Redo/save-reload, External/cyclic graphs and existing Evaluate/count behavior. The runner copies fixtures into the private Runtime/Editor assemblies and adds only the Core.Editor probe reference; neither fixtures nor that test reference belong in the released package.
+The helper runs policy/provider, nested graph, evaluation/count and compilation probes. The optional `--picker` probe needs a separately authorized guarded graphics host and is not included by default. The retired engine-internal transient-window shim is removed. The older picker probe still uses private Odin/Core test bindings; treat it as unverified on current dependencies until that focused GUI acceptance is authorized. Callback assertions do not prove native pixels, hit bounds or keyboard Undo.
 
-UI acceptance still requires actual mouse hit testing, layout/DPI and Undo interaction. Batchmode supplies a synthetic GUI context to invoke selectors and does not prove desktop interaction. Verify registry dependencies after Serialization 4.0.0 is served.
+Retain results.txt, picker-results.txt when selected, player-results.txt, logs and JSON command receipts. Tests add the Core.Editor reference only to the disposable copy; release payloads must not gain fixture references. Follow the pinned release workflow: review exact source, dependency closure, dry-run archive and required acceptance before authorized remote publication. PR/push lint is read-only and receives no secrets. Infrastructure is export-ignored.

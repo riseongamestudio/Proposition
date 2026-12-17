@@ -1,7 +1,5 @@
-# Reviewing Proposition changes
+# Reviewing Proposition
 
-Follow the root [contribution guide](../CONTRIBUTING.md) and the [pinned RiseOn rules](https://github.com/riseongamestudio/upm/blob/6d334afd277a72a5e6a8afefeaa502de2e718e6f/CONTRIBUTING.md).
+Read the [contribution rules](../CONTRIBUTING.md) and [pinned RiseOn process](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/CONTRIBUTING.md). Each workflow and tooling input use the same immutable pin. Only maintainers update it after reviewing the tooling diff. PR/push lint has read-only permissions and receives no secrets.
 
-The lint and release callers use the same immutable tooling revision. Only maintainers update the pin after reviewing its diff. PR/push lint has read-only permissions and receives no secrets.
-
-Use Python 3.11+ and the pinned requirements in a private UPM checkout. Create report directories outside the package repository, then check both the working tree and committed source using the commands in the root guide. Lint does not replace Inspector validation: changes to `count` need minimum-zero and zero/positive boundary checks for both connectives. Run Unity only in an authorized disposable test project, with a timeout and Core/Serialization packages matching the dependency closure. Do not use a game project as a fixture.
+Create report directories outside the repository. Use Python 3.11+ and the pinned requirements. Run the caller checks against both the working tree and immutable candidate, using `riseongamestudio/Proposition`. Preserve C# bytes, GUIDs, assembly/Odin boundaries, dependencies and English docs. Count changes require minimum zero and zero/positive boundaries for both connective types. Unity tests use separate projects with the exact Core/Serialization closure; never use a game project. Lint does not replace Inspector or UI acceptance.

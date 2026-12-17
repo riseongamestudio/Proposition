@@ -1,12 +1,12 @@
 ## Changes
 
-Describe the behavior, affected users and SemVer impact.
+Describe the behavior, affected users and semantic version impact.
 
-## Validation
+## Verification
 
-- [ ] Record `[Unreleased]` and API/data migration when required; retain no compatibility shim.
-- [ ] Review code rules, SDK errors, accessibility and extension contracts against CONTRIBUTING.
-- [ ] Check BOM/CRLF/EOF, asmdef/Odin constraints, GUIDs, dependencies and documentation with the pinned tooling.
-- [ ] Retain no-Odin and Odin Editor/Android/iOS logs; identify missing checks explicitly.
-- [ ] Include UI captures and interaction at 300-360px and approximately 700px where relevant; include native build/device evidence where required.
-- [ ] Stage only files within the assigned scope; verify the tooling pin is public before tagging.
+- [ ] Record Unreleased behavior and any breaking API/data steps; add no compatibility shims.
+- [ ] Review code rules, SDK failures, accessibility and extension points against CONTRIBUTING.
+- [ ] Verify C# bytes, assembly/Odin boundaries, GUIDs, dependencies and English docs using pinned tooling.
+- [ ] Retain required no-Odin/Odin Editor/Android/iOS receipts and state missing acceptance explicitly.
+- [ ] For UI changes inspect pixels and interaction at 300-360 px and about 700 px; validate native changes on their declared build/device targets.
+- [ ] Stage only owned files; verify the tooling pin is public before any authorized release tag.
