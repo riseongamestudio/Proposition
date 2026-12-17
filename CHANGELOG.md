@@ -5,7 +5,7 @@ Significant changes to Proposition are recorded here, following
 [Semantic Versioning](https://semver.org/). Historical entries retain the package,
 namespace and assembly names used by those releases.
 
-## [Unreleased]
+## [4.0.1] - 2026-12-17
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
 
@@ -164,3 +164,5 @@ namespace and assembly names used by those releases.
 - Built-in propositions: `Formula` (And, Or, AtLeast, AtMost), `Not`, `True`,
   `False` and `External`.
 - `PropositionFormulaComp` and `PropositionFormulaSO` for sharing a `Formula`.
+
+

@@ -46,7 +46,7 @@ not available through UPM; install it in the project first. If Odin is missing,
     }
   ],
   "dependencies": {
-    "com.riseon.proposition": "4.0.0"
+    "com.riseon.proposition": "4.0.1"
   }
 }
 ```
@@ -179,3 +179,4 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT; see [LICENSE.md](LICENSE.md).
+
