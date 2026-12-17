@@ -5,6 +5,15 @@ Significant changes to Proposition are recorded here, following
 [Semantic Versioning](https://semver.org/). Historical entries retain the package,
 namespace and assembly names used by those releases.
 
+## [4.0.3] - 2026-12-18
+
+### Fixed
+
+- Restore the `PropositionSO` asset holder that is part of the documented public
+  API and required by the editor tree validator. Preserve its existing asset GUID
+  while using the current `RiseOn.Proposition` namespace and Serialization 5
+  managed-reference format.
+
 ## [4.0.2] - 2026-12-18
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
