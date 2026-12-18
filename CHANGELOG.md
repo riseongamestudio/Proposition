@@ -134,7 +134,7 @@ namespace and assembly names used by those releases.
 ### Fixed
 
 - Add the package's own `RiseOn.Propositions.Requirements` assembly because it
-  uses Odin directly. Missing Odin Inspector, or a missing `ODIN_INSPECTOR` define
+  uses Odin directly. Missing Odin Inspector, or a missing `ODIN_INSPECTOR_4` define
   on the selected platform, now produces an error explaining that the package
   requires Odin.
 
@@ -142,7 +142,7 @@ namespace and assembly names used by those releases.
 
 ### Fixed
 
-- Add `defineConstraints: ODIN_INSPECTOR` to assemblies using Odin. Without Odin,
+- Add `defineConstraints: ODIN_INSPECTOR_4` to assemblies using Odin. Without Odin,
   those assemblies are skipped and `RiseOn.Utils.Requirements` provides the
   explanatory error.
 - Require `com.riseon.serializables` 1.0.1 or later.
