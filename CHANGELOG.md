@@ -1,6 +1,6 @@
 # Lịch sử thay đổi
 
-Mọi thay đổi đáng kể của `com.riseon.propositions` được ghi ở đây. Định dạng theo
+Mọi thay đổi đáng kể của `com.riseon.proposition` được ghi ở đây. Định dạng theo
 [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo
 [Semantic Versioning](https://semver.org/lang/vi/).
 
@@ -14,7 +14,7 @@ Mọi thay đổi đáng kể của `com.riseon.propositions` được ghi ở �
 
 ### 2.1.1
 
-- Dev cài dependency tối thiểu đã kiểm cùng pack: `com.riseon.serializables` 3.0.0.
+- Dev cài dependency tối thiểu đã kiểm cùng pack: `com.riseon.serialization` 3.0.0.
 - Người bảo trì giữ `.meta` của tooling ngoài Git theo PackageTemplate; metadata của asset trong package vẫn được theo dõi.
 
 ## [2.1.0] - 2026-12-04
@@ -74,7 +74,7 @@ Mọi thay đổi đáng kể của `com.riseon.propositions` được ghi ở �
 
 - Cần Unity 6000.3, bản đang dùng để phát triển: `package.json` ghi `unity`, nên Package
   Manager không cài pack vào project Unity cũ hơn.
-- Phụ thuộc RiseOn lên bản phát hành cùng đợt: `com.riseon.serializables` 1.0.5.
+- Phụ thuộc RiseOn lên bản phát hành cùng đợt: `com.riseon.serialization` 1.0.5.
 
 ## [2.0.0] - 2026-11-20
 
@@ -97,7 +97,7 @@ Mọi thay đổi đáng kể của `com.riseon.propositions` được ghi ở �
 
 ### Sửa
 
-- Pack tự dùng Odin nên có assembly `RiseOn.Propositions.Requirements` của riêng nó: thiếu Odin Inspector,
+- Pack tự dùng Odin nên có assembly `RiseOn.Proposition.Requirements` của riêng nó: thiếu Odin Inspector,
   hoặc thiếu define `ODIN_INSPECTOR` ở nền tảng đang chọn, thì báo một lỗi nói rõ pack này cần Odin.
 
 ## [1.0.2] - 2026-09-25
@@ -105,8 +105,8 @@ Mọi thay đổi đáng kể của `com.riseon.propositions` được ghi ở �
 ### Sửa
 
 - Các assembly dùng Odin có thêm `defineConstraints: ODIN_INSPECTOR`: thiếu Odin thì chúng
-  được bỏ qua, và lỗi giải thích nằm ở `RiseOn.Utils.Requirements`.
-- Phụ thuộc tối thiểu `com.riseon.serializables` 1.0.1.
+  được bỏ qua, và lỗi giải thích nằm ở `RiseOn.Core.Requirements`.
+- Phụ thuộc tối thiểu `com.riseon.serialization` 1.0.1.
 
 ## [1.0.1] - 2026-09-25
 

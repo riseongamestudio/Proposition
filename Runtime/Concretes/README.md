@@ -1,6 +1,6 @@
 # Dựng và dùng chung cây mệnh đề
 
-[← RiseOn.Propositions](../../README.md)
+[← RiseOn.Proposition](../../README.md)
 
 ## Kiểm đủ nhánh khi dựng cây
 

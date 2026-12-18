@@ -1,9 +1,9 @@
 ﻿using System;
-using RiseOn.Serializables;
+using RiseOn.Serialization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     [Serializable, TypeRegistryItem("External")]
     public class PropositionExternal : Proposition {
         [SerializeField, Required]

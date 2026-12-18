@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using RiseOn.Serializables;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Serialization;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.ValueResolvers;
@@ -13,7 +13,7 @@ using UnityEditor;
 using UnityEditor.Build.Player;
 using UnityEngine;
 
-namespace RiseOn.Propositions.Editor {
+namespace RiseOn.Proposition.Editor {
     public static class PropositionPolicyProbe {
         private static readonly List<string> results = new();
         public static void Run() {
@@ -325,8 +325,8 @@ namespace RiseOn.Propositions.Editor {
                     var folder = "../Player-" + platform;
                     Directory.CreateDirectory(folder);
                     var result = PlayerBuildInterface.CompilePlayerScripts(new ScriptCompilationSettings { target = platform, group = BuildPipeline.GetBuildTargetGroup(platform) }, folder);
-                    Assert(result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Propositions.dll"), platform + " runtime compiles");
-                    Assert(result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serializables.dll"), platform + " dependency compiles");
+                    Assert(result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Proposition.dll"), platform + " runtime compiles");
+                    Assert(result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serialization.dll"), platform + " dependency compiles");
                     Assert(result.assemblies.Any(path => Path.GetFileName(path) == "Assembly-CSharp.dll"), platform + " external consumer compiles");
                 }
 

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     public interface IConnective {
         bool Evaluate(IReadOnlyList<IProposition> operands);
     }

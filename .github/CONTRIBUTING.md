@@ -8,8 +8,8 @@ Người kiểm local lấy source UPM tại đúng commit trên vào thư mục
 Python đã ghim, rồi chạy từ thư mục repo Propositions (thay đường dẫn mẫu):
 
 ```powershell
-python D:/path/to/upm/tools/riseon/cli.py check --root . --all --worktree --repository riseongamestudio/Propositions --json-output D:/path/to/reports/worktree.json
-python D:/path/to/upm/tools/riseon/cli.py check --root . --all --ref HEAD --repository riseongamestudio/Propositions --json-output D:/path/to/reports/ref.json
+python D:/path/to/upm/tools/riseon/cli.py check --root . --all --worktree --repository riseongamestudio/Proposition --json-output D:/path/to/reports/worktree.json
+python D:/path/to/upm/tools/riseon/cli.py check --root . --all --ref HEAD --repository riseongamestudio/Proposition --json-output D:/path/to/reports/ref.json
 ```
 
 Người chạy tạo thư mục report ngoài repo trước, dùng Python 3.11+ và cài

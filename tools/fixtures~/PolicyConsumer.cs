@@ -1,5 +1,5 @@
-﻿using RiseOn.Propositions;
-using RiseOn.Serializables;
+﻿using RiseOn.Proposition;
+using RiseOn.Serialization;
 using UnityEngine;
 
 public sealed class PolicyConsumer : MonoBehaviour {

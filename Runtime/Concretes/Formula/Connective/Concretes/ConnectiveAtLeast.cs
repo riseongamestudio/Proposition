@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     [Serializable, TypeRegistryItem("At Least")]
     public class ConnectiveAtLeast : IConnective {
         [SerializeField, MinValue(0)]

@@ -1,10 +1,10 @@
-# RiseOn.Propositions
+# RiseOn.Proposition
 
 Mệnh đề logic dựng trong Inspector: `IProposition` chỉ có `Evaluate()`, các mệnh đề
 lồng nhau thành cây (`Formula`, `Not`, ...) mà không phải viết code. Pack không
 biết gì về game; game tự viết các mệnh đề lá đọc trạng thái của mình.
 
-Package `com.riseon.propositions`, namespace `RiseOn.Propositions`.
+Package `com.riseon.proposition`, namespace `RiseOn.Proposition`.
 
 ## Mục lục
 
@@ -22,11 +22,11 @@ Package `com.riseon.propositions`, namespace `RiseOn.Propositions`.
 |---|---|---|
 | Unity 6000.3 | Cài qua Unity Hub | Bản đang dùng để phát triển |
 | [Odin Inspector](https://odininspector.com) | Cài tay từ Asset Store | Ô chọn type cho `[SerializeReference]`, `[TypeRegistryItem]`, `[Required]` |
-| [`com.riseon.serializables`](https://github.com/riseongamestudio/Serializables#readme) 3.0.1 | Tự cài theo `package.json` | `SerRef`, `ListSerRef`, `SerObject` |
+| [`com.riseon.serialization`](https://github.com/riseongamestudio/Serialization#readme) 3.0.1 | Tự cài theo `package.json` | `SerRef`, `ListSerRef`, `SerObject` |
 
 "Tự cài" là Package Manager tự lấy theo version từ Unity Registry và các registry khai
 trong manifest, cả khi cài pack bằng git URL. Odin không có trên UPM nên phải cài vào
-project trước. Thiếu Odin thì project báo một lỗi từ `RiseOn.Propositions.Requirements`.
+project trước. Thiếu Odin thì project báo một lỗi từ `RiseOn.Proposition.Requirements`.
 
 ## Cài đặt
 
@@ -44,22 +44,22 @@ project trước. Thiếu Odin thì project báo một lỗi từ `RiseOn.Propos
     }
   ],
   "dependencies": {
-    "com.riseon.propositions": "2.1.2"
+    "com.riseon.proposition": "2.1.2"
   }
 }
 ```
 
 <!-- /riseon:self-install -->
 
-**Git URL**: phụ thuộc vẫn lấy theo version từ registry: `com.riseon.utils` và
-`com.riseon.serializables` lấy từ registry RiseOn như ví dụ trên, hoặc cài bằng git URL
+**Git URL**: phụ thuộc vẫn lấy theo version từ registry: `com.riseon.core` và
+`com.riseon.serialization` lấy từ registry RiseOn như ví dụ trên, hoặc cài bằng git URL
 trước theo thứ tự này. Rồi *Package Manager → + → Add package from git URL*:
 
 ```
-https://github.com/riseongamestudio/Propositions.git
+https://github.com/riseongamestudio/Proposition.git
 ```
 
-**Thư mục local**: `"com.riseon.propositions": "file:D:/path/to/Propositions"`.
+**Thư mục local**: `"com.riseon.proposition": "file:D:/path/to/Propositions"`.
 
 ## Tổng quan
 
@@ -81,7 +81,7 @@ sách mệnh đề), `Not`, `True`, `False`, và `External`.
 
    ```csharp
    using System;
-   using RiseOn.Propositions;
+   using RiseOn.Proposition;
    using Sirenix.OdinInspector;
 
    [Serializable, TypeRegistryItem("Has Coins")]
@@ -99,7 +99,7 @@ sách mệnh đề), `Not`, `True`, `False`, và `External`.
    `Has Coins` cho field trong Inspector:
 
    ```csharp
-   using RiseOn.Propositions;
+   using RiseOn.Proposition;
    using UnityEngine;
 
    public class UnlockManager : MonoBehaviour {

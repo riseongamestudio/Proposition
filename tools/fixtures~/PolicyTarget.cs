@@ -1,8 +1,8 @@
 ﻿using System;
-using RiseOn.Serializables;
+using RiseOn.Serialization;
 using UnityEngine;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     public interface IBuildKnown {
     }
 

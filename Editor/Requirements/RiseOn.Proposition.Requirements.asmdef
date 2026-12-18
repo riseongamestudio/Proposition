@@ -1,6 +1,6 @@
 {
-    "name": "RiseOn.Propositions.Requirements",
-    "rootNamespace": "RiseOn.Propositions.Requirements",
+    "name": "RiseOn.Proposition.Requirements",
+    "rootNamespace": "RiseOn.Proposition.Requirements",
     "references": [],
     "includePlatforms": [
         "Editor"

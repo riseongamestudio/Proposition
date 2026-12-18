@@ -5,8 +5,8 @@ Tác giả và reviewer đọc [luật RiseOn revision 1](https://github.com/ris
 Tác giả dùng Python 3.11+, gọi `python tools/riseon.py bootstrap`, rồi cài requirements ở đường dẫn lệnh trả về. Launcher kiểm SHA/digest trước khi chạy; người có clone UPM đúng revision có thể dùng `--tooling-root <clone-upm>`. Người tích hợp kiểm bootstrap từ bản chép mới không có cache và kiểm pin có trên remote trước khi nghiệm thu CI.
 
 ```text
-python tools/riseon.py check --all --worktree --repository riseongamestudio/Propositions
-python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Propositions
+python tools/riseon.py check --all --worktree --repository riseongamestudio/Proposition
+python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Proposition
 ```
 
 Tác giả ghi hành vi và migration trong `[Unreleased]`, kiểm link, dependency, bytes C# BOM/CRLF/không newline cuối và giữ GUID hiện có. Reviewer kiểm log Unity không Odin và có Odin Editor/Android/iOS trên [sandbox mới](https://github.com/riseongamestudio/upm/blob/f2dcb42dfeb35108ad7bb104513df4f76eb5b317/docs/sandbox.md); người sửa UI/native bổ sung ảnh, thao tác hoặc build/thiết bị đúng mục tiêu. Lint không thay các phép kiểm này.

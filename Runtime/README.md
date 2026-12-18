@@ -1,12 +1,12 @@
 # Tích hợp và mở rộng mệnh đề
 
-[← RiseOn.Propositions](../README.md)
+[← RiseOn.Proposition](../README.md)
 
 ## Chọn cách lưu
 
 Người viết component nhận một mệnh đề dùng `[SerializeReference] IProposition`.
 Người nhận nhiều mệnh đề dùng `ListSerRef<IProposition>` để từng phần tử có ô chọn
-type riêng; xem [lý do dùng ListSerRef](https://github.com/riseongamestudio/Serializables/blob/main/Runtime/SerRef/README.md#vì-sao-dùng-listserreft).
+type riêng; xem [lý do dùng ListSerRef](https://github.com/riseongamestudio/Serialization/blob/main/Runtime/SerRef/README.md#vì-sao-dùng-listserreft).
 Người cần bọc một mệnh đề ở vị trí không gắn được attribute, như tham số kiểu của
 container, dùng `SerRef<IProposition>`.
 
@@ -29,7 +29,7 @@ vào pack để giữ tên cũ.
 
 Người nhân bản phần tử managed reference cần kiểm xem hai ô có đang dùng chung một
 instance không. Muốn hai mệnh đề độc lập thì thêm phần tử mới và chọn type riêng;
-xem [luật SerializeReference](https://github.com/riseongamestudio/Serializables/blob/main/Runtime/SerRef/README.md#luật-của-serializereference).
+xem [luật SerializeReference](https://github.com/riseongamestudio/Serialization/blob/main/Runtime/SerRef/README.md#luật-của-serializereference).
 
 ## Kiểm cấu hình trước khi chạy
 

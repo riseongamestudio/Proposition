@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("RiseOn.Propositions.Editor")]
+[assembly: InternalsVisibleTo("RiseOn.Proposition.Editor")]

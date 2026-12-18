@@ -1,7 +1,7 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace RiseOn.Propositions {
+namespace RiseOn.Proposition {
     /// <summary>
     /// Keeps a proposition in an asset, so trees in any scene can share it through <see cref="PropositionExternal"/>.
     /// </summary>

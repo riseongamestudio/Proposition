@@ -1,9 +1,9 @@
 ﻿using NUnit.Framework;
-using RiseOn.Propositions;
+using RiseOn.Proposition;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Propositions.Tests {
+namespace RiseOn.Proposition.Tests {
     public class TreeAccessorTests {
         [Test] public void FormulaExposesItsActualConnectiveAndReadOnlyOperandView() {
             var holder = ScriptableObject.CreateInstance<PropositionSO>();

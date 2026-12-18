@@ -1,13 +1,10 @@
 {
-    "name": "RiseOn.Propositions.Editor",
-    "rootNamespace": "RiseOn.Propositions.Editor",
+    "name": "RiseOn.Proposition",
+    "rootNamespace": "RiseOn.Proposition",
     "references": [
-        "RiseOn.Propositions",
-        "RiseOn.Serializables"
+        "RiseOn.Serialization"
     ],
-    "includePlatforms": [
-        "Editor"
-    ],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

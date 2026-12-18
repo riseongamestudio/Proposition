@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using RiseOn.Serializables;
+using RiseOn.Serialization;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Propositions.Editor {
+namespace RiseOn.Proposition.Editor {
     internal static class PropositionTreeValidation {
         internal static List<string> GetErrors(object value, AllowedPropositionTypesAttribute policy, string path) {
             var errors = new List<string>();
