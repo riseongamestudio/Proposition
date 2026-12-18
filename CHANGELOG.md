@@ -5,6 +5,12 @@ Significant changes to Proposition are recorded here, following
 [Semantic Versioning](https://semver.org/). Historical entries retain the package,
 namespace and assembly names used by those releases.
 
+## [4.0.5] - 2026-12-19
+
+### Fixed
+
+- Require Odin Inspector 4.1 with the single ODIN_INSPECTOR_4_1 define.
+
 ## [4.0.4] - 2026-12-18
 
 ### Fixed
