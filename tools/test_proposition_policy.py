@@ -63,7 +63,7 @@ def main():
     shutil.copytree(args.odin, assets / 'Plugins/Sirenix', dirs_exist_ok=True)
     shutil.copy2(repo / 'tools/fixtures~/PolicyConsumer.cs', assets / 'PolicyConsumer.cs')
     if not (settings / 'ProjectSettings.asset').exists():
-        (settings / 'ProjectSettings.asset').write_bytes(b"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 28\n  companyName: RiseOn\n  productName: Proposition Policy Probe\n  scriptingDefineSymbols:\n    Android: ODIN_INSPECTOR_4\n    Standalone: ODIN_INSPECTOR_4\n    iPhone: ODIN_INSPECTOR_4\n")
+        (settings / 'ProjectSettings.asset').write_bytes(b"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 28\n  companyName: RiseOn\n  productName: Proposition Policy Probe\n  scriptingDefineSymbols:\n    Android: ODIN_INSPECTOR_4_1\n    Standalone: ODIN_INSPECTOR_4_1\n    iPhone: ODIN_INSPECTOR_4_1\n")
     (settings / 'ProjectVersion.txt').write_bytes(b'm_EditorVersion: 6000.7.0f1\n')
     manifest = {'dependencies': {
         **dependencies,
