@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace RiseOn.Proposition.Editor {
     internal static class PropositionTreeValidation {
-        internal static List<string> GetErrors(object value, AllowedPropositionTypesAttribute policy, string path) {
+        internal static List<string> GetErrors(object value, AllowedPropositionTypesAttribute policy, string path, Action<UnityEngine.Object> watch = null) {
             var errors = new List<string>();
             var visited = new HashSet<IProposition>(ReferenceComparer.instance);
             var active = new Dictionary<IProposition, string>(ReferenceComparer.instance);
@@ -36,11 +36,13 @@ namespace RiseOn.Proposition.Editor {
                 active.Add(node, item.path);
                 pending.Push((node, item.path, true));
                 if (node is PropositionSO asset) {
+                    watch?.Invoke(asset);
                     pending.Push((asset.proposition, $"{item.path} -> {asset.name} ({AssetDatabase.GetAssetPath(asset)}).{nameof(PropositionSO.proposition)}", false));
                     continue;
                 }
 
                 if (node is PropositionComp component) {
+                    watch?.Invoke(component);
                     pending.Push((component.proposition, $"{item.path} -> {component.name} ({GlobalObjectId.GetGlobalObjectIdSlow(component)}).{nameof(PropositionComp.proposition)}", false));
                     continue;
                 }

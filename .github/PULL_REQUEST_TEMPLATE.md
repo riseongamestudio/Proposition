@@ -1,12 +1,12 @@
-## Thay đổi
+## Changes
 
-Tác giả nêu hành vi, người dùng bị ảnh hưởng và mức semver.
+Describe the behavior, affected users and semantic version impact.
 
-## Kiểm
+## Verification
 
-- [ ] Tác giả ghi `[Unreleased]` và migration API/data khi cần; không giữ shim.
-- [ ] Reviewer kiểm luật code, lỗi SDK, accessibility và điểm mở rộng theo CONTRIBUTING.
-- [ ] Tác giả kiểm BOM/CRLF/EOF, asmdef/Odin, GUID, dependency và docs bằng tooling đã pin.
-- [ ] Tác giả lưu log no-Odin và Odin Editor/Android/iOS; ghi rõ kiểm còn thiếu.
-- [ ] Người sửa UI có ảnh/thao tác ở 300–360px và khoảng 700px; người sửa native có kiểm đúng thiết bị/build.
-- [ ] Người tạo commit chỉ stage file thuộc phần việc; người phát hành kiểm pin đã có trên remote trước tag.
+- [ ] Record Unreleased behavior and any breaking API/data steps; add no compatibility shims.
+- [ ] Review code rules, SDK failures, accessibility and extension points against CONTRIBUTING.
+- [ ] Verify C# bytes, assembly/Odin boundaries, GUIDs, dependencies and English docs using pinned tooling.
+- [ ] Retain required no-Odin/Odin Editor/Android/iOS receipts and state missing acceptance explicitly.
+- [ ] For UI changes inspect pixels and interaction at 300-360 px and about 700 px; validate native changes on their declared build/device targets.
+- [ ] Stage only owned files; verify the tooling pin is public before any authorized release tag.

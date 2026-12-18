@@ -1,37 +1,39 @@
 # RiseOn.Proposition
 
-Mệnh đề logic dựng trong Inspector: `IProposition` chỉ có `Evaluate()`, các mệnh đề
-lồng nhau thành cây (`Formula`, `Not`, ...) mà không phải viết code. Pack không
-biết gì về game; game tự viết các mệnh đề lá đọc trạng thái của mình.
+Build logical conditions as trees in the Inspector. `IProposition` exposes a single
+method, `Evaluate()`. Combine propositions with `Formula`, `Not` and other built-in
+nodes; write custom leaf propositions to query your game's state.
 
-Package `com.riseon.proposition`, namespace `RiseOn.Proposition`.
+Package: `com.riseon.proposition`. Namespace: `RiseOn.Proposition`.
 
-## Mục lục
+## Contents
 
-- [Yêu cầu](#yêu-cầu)
-- [Cài đặt](#cài-đặt)
-- [Tổng quan](#tổng-quan)
-- [Hướng dẫn nhanh](#hướng-dẫn-nhanh)
-- [Thành phần](#thành-phần)
-- [Lịch sử thay đổi](#lịch-sử-thay-đổi)
-- [Giấy phép](#giấy-phép)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Overview](#overview)
+- [Quick start](#quick-start)
+  - [Restrict the types in a tree](#restrict-the-types-in-a-tree)
+- [Components](#components)
+- [Change log](#change-log)
+- [License](#license)
 
-## Yêu cầu
+## Requirements
 
-| Phụ thuộc | Cách có | Dùng cho |
+| Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | Cài qua Unity Hub | Bản đang dùng để phát triển |
-| [Odin Inspector](https://odininspector.com) | Cài tay từ Asset Store | Ô chọn type cho `[SerializeReference]`, `[TypeRegistryItem]`, `[Required]` |
-| [`com.riseon.serialization`](https://github.com/riseongamestudio/Serialization#readme) 3.0.1 | Tự cài theo `package.json` | `SerRef`, `ListSerRef`, `SerObject` |
+| Unity 6000.7.0f1 | Unity Hub | Minimum version; also used for development |
+| [Odin Inspector](https://odininspector.com) | Install separately from the Asset Store | Managed-reference type pickers, `[TypeRegistryItem]` and `[Required]` |
+| [`com.riseon.serialization`](https://github.com/riseongamestudio/Serialization#readme) 5.0.0 | Resolved from `package.json` | `SerRef`, `ListSerRef` and `SerObject` |
 
-"Tự cài" là Package Manager tự lấy theo version từ Unity Registry và các registry khai
-trong manifest, cả khi cài pack bằng git URL. Odin không có trên UPM nên phải cài vào
-project trước. Thiếu Odin thì project báo một lỗi từ `RiseOn.Proposition.Requirements`.
+Unity Package Manager resolves declared dependencies by version using the project's
+configured registries, including when this package is installed from Git. Odin is
+not available through UPM; install it in the project first. If Odin is missing,
+`RiseOn.Proposition.Requirements` reports an error.
 
-## Cài đặt
+## Installation
 
-**Registry RiseOn** (khuyên dùng): thêm registry RiseOn với scope `com.riseon` vào
-`Packages/manifest.json`, rồi thêm package:
+**RiseOn registry (recommended):** add the registry and dependency to
+`Packages/manifest.json`. Merge these entries with the project's existing settings.
 
 <!-- riseon:self-install -->
 ```json
@@ -44,40 +46,47 @@ project trước. Thiếu Odin thì project báo một lỗi từ `RiseOn.Propos
     }
   ],
   "dependencies": {
-    "com.riseon.proposition": "2.1.2"
+    "com.riseon.proposition": "4.0.4"
   }
 }
 ```
-
 <!-- /riseon:self-install -->
 
-**Git URL**: phụ thuộc vẫn lấy theo version từ registry: `com.riseon.core` và
-`com.riseon.serialization` lấy từ registry RiseOn như ví dụ trên, hoặc cài bằng git URL
-trước theo thứ tự này. Rồi *Package Manager → + → Add package from git URL*:
+**Git URL:** configure the RiseOn registry as above so UPM can resolve Serialization
+and its Core dependency. Alternatively, install Core and then Serialization from
+their Git URLs before installing Proposition. In *Package Manager → + → Add package
+from git URL*, enter:
 
-```
+```text
 https://github.com/riseongamestudio/Proposition.git
 ```
 
-**Thư mục local**: `"com.riseon.proposition": "file:D:/path/to/Propositions"`.
+**Local directory:** use
+`"com.riseon.proposition": "file:D:/path/to/Proposition"`. Declared dependencies
+still need a registry or local installation.
 
-## Tổng quan
+For the 3.0.0 rename and saved-data migration, see the
+[changelog](CHANGELOG.md#300---2026-12-16) and
+[saved-data guide](Runtime/README.md#preserve-saved-data).
 
-Mệnh đề là lớp `[Serializable]` cài `IProposition`, nằm inline trong field
-`[SerializeReference]` của chủ. Muốn dùng chung thì đặt cây vào một chỗ giữ, rồi trỏ tới
-nó bằng `External`:
+## Overview
 
-| Chỗ giữ | Dùng khi |
+A managed proposition is a `[Serializable]` class implementing `IProposition`.
+Store it inline in its owner's `[SerializeReference]` field. To share a tree,
+store it in a holder and use an `External` node to reference that holder:
+
+| Holder | Use when |
 |---|---|
-| `PropositionComp` | Nhiều chỗ trong scene dùng chung một mệnh đề |
-| `PropositionSO` | Dùng chung giữa các scene. Asset không trỏ được vào object trong scene |
+| `PropositionComp` | Several callers in one scene share a condition |
+| `PropositionSO` | A condition is shared across scenes; assets cannot reference scene objects |
 
-Mệnh đề có sẵn: `Formula` (một phép nối `And`, `Or`, `AtLeast`, `AtMost` trên danh
-sách mệnh đề), `Not`, `True`, `False`, và `External`.
+Built-in nodes include `Formula`, `Not`, `True`, `False` and `External`. A `Formula`
+combines its operands using `And`, `Or`, `AtLeast` or `AtMost`.
 
-## Hướng dẫn nhanh
+## Quick start
 
-1. Tạo file `HasCoins.cs` để viết mệnh đề lá đọc trạng thái game:
+1. Create `HasCoins.cs` with a custom leaf proposition. This example compares
+   Inspector values; a game-specific leaf can query the game's state instead.
 
    ```csharp
    using System;
@@ -95,8 +104,9 @@ sách mệnh đề), `Not`, `True`, `False`, và `External`.
    }
    ```
 
-2. Tạo file `UnlockManager.cs`, gắn component vào object và chọn `Formula` hoặc
-   `Has Coins` cho field trong Inspector:
+2. Create `UnlockManager.cs` and attach it to a GameObject. In the Inspector, choose
+   `Has Coins` or build a `Formula` in `unlockCondition`. Configure every required
+   node before calling `CanUnlock()`.
 
    ```csharp
    using RiseOn.Proposition;
@@ -111,49 +121,62 @@ sách mệnh đề), `Not`, `True`, `False`, và `External`.
    }
    ```
 
-3. Người cần cây dùng chung tạo `PropositionComp` trong scene hoặc `PropositionSO`
-   qua *Create → RiseOn → Propositions → PropositionSO*, dựng cây trong đó, rồi trỏ
-   tới nó bằng `External` trong cây khác.
+3. To share a tree, add `PropositionComp` to a scene object or create a
+   `PropositionSO` asset through *Create → RiseOn → Proposition → PropositionSO*.
+   Build the tree in the holder, then select `External` in another tree and assign
+   the holder as its source.
 
-Lớp mệnh đề nào cũng phải tự gắn `[Serializable]`, và đổi tên lớp là mất dữ liệu đã
-lưu: xem [luật khi mở rộng](Runtime/README.md).
+Every concrete managed proposition class needs `[Serializable]`. Renaming its
+class, namespace or assembly changes its saved type identity; follow the
+[extension and migration guide](Runtime/README.md).
 
-### Giới hạn loại cho một cây
+### Restrict the types in a tree
 
-Dev gắn `[AllowedPropositionTypes(...)]` tại field `[SerializeReference] IProposition`,
-`SerRef<IProposition>` hoặc `ListSerRef<IProposition>` cần giới hạn. Dev truyền concrete
-type hoặc marker interface; policy dùng assignability và áp xuyên mọi Formula/Not.
-Dev khai rõ cả các node cấu trúc muốn dùng, ví dụ:
+Add `[AllowedPropositionTypes(...)]` to a root field of type
+`[SerializeReference] IProposition`, `SerRef<IProposition>` or
+`ListSerRef<IProposition>`. Supply concrete types or marker interfaces; the policy
+uses assignability and follows nested `Formula` and `Not` nodes. Include every
+structural node you want to allow:
 
 ```csharp
-[SerializeReference, AllowedPropositionTypes(typeof(HasCoins),
-    typeof(PropositionFormula), typeof(PropositionNot),
-    typeof(PropositionTrue), typeof(PropositionFalse), typeof(PropositionExternal))]
-private IProposition condition;
+using RiseOn.Proposition;
+using UnityEngine;
+
+public class RestrictedCondition : MonoBehaviour {
+    [SerializeReference, AllowedPropositionTypes(typeof(HasCoins),
+        typeof(PropositionFormula), typeof(PropositionNot),
+        typeof(PropositionTrue), typeof(PropositionFalse), typeof(PropositionExternal))]
+    private IProposition condition;
+}
 ```
 
-Người dựng cây chọn phép nối `And`/`Or`/`AtLeast`/`AtMost`; policy chỉ giới hạn
-`IProposition`. Inspector báo node cũ sai ngay tại field có policy,
-kèm đường operand/Not, tên và đường asset hoặc ID component khi đi qua External.
-Inspector kiểm cả nội dung External dù chính External không được cho phép;
-việc kiểm không gọi `Evaluate()`, sửa node hay ghi asset dùng chung. Inspector báo
-cycle và dừng duyệt graph; node dùng chung được kiểm một lần trong mỗi root.
-Dev mở holder được chỉ ra để sửa dữ liệu sai theo nhu cầu của từng field sử dụng.
-Field không gắn policy giữ bộ chọn hiện tại; asset dùng chung không nhận policy toàn cục.
-Dev viết node lá tùy chỉnh tự chịu trách nhiệm về dữ liệu bên trong lá; bộ kiểm cây
-đi theo các cạnh Formula, Not, External và hai holder có sẵn của package.
+This example uses `HasCoins` from the quick start. The policy restricts
+`IProposition` types; it does not restrict the formula's choice of connective.
 
-## Thành phần
+The Inspector reports disallowed existing nodes at the root field, with operand
+or `Not` paths and asset paths or component IDs when following `External`.
+Validation follows an `External` source even if the `External` node itself is
+disallowed. It reports cycles, stops following the cyclic edge and checks shared
+nodes once per root, without calling `Evaluate()` or modifying stored data.
 
-| Thành phần | Việc | Chi tiết |
+Open the reported holder to fix its tree for each field that references it. A
+field without the attribute keeps its existing picker behavior; a shared asset
+does not acquire a global policy. Validation follows the package's `Formula`,
+`Not`, `External` and holder types. Custom leaf implementations remain responsible
+for their own internal data.
+
+## Components
+
+| Area | Contents | Guide |
 |---|---|---|
-| Lớp nền | `IProposition`, `Proposition`; cách viết mệnh đề và luật lưu | [Runtime](Runtime/README.md) |
-| Mệnh đề có sẵn | `Formula` và các phép nối, `Not`, `True`, `False`, `External`, chỗ giữ `PropositionComp`, `PropositionSO` | [Runtime/Concretes](Runtime/Concretes/README.md) |
+| Runtime contracts | `IProposition`, `Proposition`, extension and serialization rules | [Runtime](Runtime/README.md) |
+| Built-in nodes and holders | `Formula`, connectives, `Not`, constants, `External`, `PropositionComp` and `PropositionSO` | [Building and sharing trees](Runtime/Concretes/README.md) |
 
-## Lịch sử thay đổi
+## Change log
 
-Xem [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md).
 
-## Giấy phép
+## License
 
-MIT, xem [LICENSE.md](LICENSE.md).
+MIT; see [LICENSE.md](LICENSE.md).
+

@@ -1,33 +1,25 @@
-# Đóng góp vào Propositions
+# Contributing to Proposition
 
-Tác giả và reviewer đọc [luật RiseOn revision 1](https://github.com/riseongamestudio/upm/blob/f2dcb42dfeb35108ad7bb104513df4f76eb5b317/CONTRIBUTING.md). Người bảo trì pin launcher, lint và release tại cùng SHA `45feac4f52a3f63e483c3202855e504810ba4ef8`; chỉ cập nhật SHA và digest sau khi review diff tooling.
-
-Tác giả dùng Python 3.11+, gọi `python tools/riseon.py bootstrap`, rồi cài requirements ở đường dẫn lệnh trả về. Launcher kiểm SHA/digest trước khi chạy; người có clone UPM đúng revision có thể dùng `--tooling-root <clone-upm>`. Người tích hợp kiểm bootstrap từ bản chép mới không có cache và kiểm pin có trên remote trước khi nghiệm thu CI.
+Authors and reviewers follow the [RiseOn rules](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/CONTRIBUTING.md). Python 3.11+ is required. Tooling is pinned to `3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1`; the launcher verifies its digest. Review tooling changes before updating each caller through the official updater. Verify public availability before release.
 
 ```text
+python tools/riseon.py bootstrap
 python tools/riseon.py check --all --worktree --repository riseongamestudio/Proposition
 python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Proposition
 ```
 
-Tác giả ghi hành vi và migration trong `[Unreleased]`, kiểm link, dependency, bytes C# BOM/CRLF/không newline cuối và giữ GUID hiện có. Reviewer kiểm log Unity không Odin và có Odin Editor/Android/iOS trên [sandbox mới](https://github.com/riseongamestudio/upm/blob/f2dcb42dfeb35108ad7bb104513df4f76eb5b317/docs/sandbox.md); người sửa UI/native bổ sung ảnh, thao tác hoặc build/thiết bị đúng mục tiêu. Lint không thay các phép kiểm này.
+Record behavior, breaking API/data changes and the intended semantic version in the Unreleased changelog. Preserve published facts, asset GUIDs, C# byte conventions and Odin assembly boundaries. Do not add compatibility aliases. Lint does not replace real Inspector, callback, Undo or native acceptance.
 
-Người phát hành làm theo [quy trình release](https://github.com/riseongamestudio/upm/blob/f2dcb42dfeb35108ad7bb104513df4f76eb5b317/docs/standards/release.md); commit code trước, kiểm closure dependency và dùng dry-run trước thao tác remote được chủ dự án cho phép. Workflow lint chỉ đọc repo, không nhận secret. Archive loại launcher, workflow và cấu hình tooling bằng export-ignore.
+Use disposable Unity 6000.7.0f1 or newer projects with the exact Core and Serialization dependency closure. Retain one required no-Odin/Odin Editor/Android/iOS result per applicable failure class, logs, XML and process receipts; explicitly list missing acceptance. Count changes require zero/positive boundary checks for both connective types. UI changes require narrow (300-360 px) and wide (about 700 px) rendered and interaction checks. Native changes require their declared build/device checks. Use the official hidden Unity launcher; never test in a game project or modify account settings.
 
-## Kiểm policy cây mệnh đề
+## Policy fixtures
 
-Tác giả chạy fixture với Odin thật trên bản chép trong `D:/Temp`; runner không sửa
-package nguồn hay dữ liệu game. Tác giả truyền đường dẫn Sirenix, Utils/Core và
-Serializables local đã có API policy 2.1.0:
+The policy helper copies fixtures into disposable Runtime/Editor assemblies. Supply current packages explicitly:
 
 ```text
-python tools/test_proposition_policy.py --workdir D:/Temp/PropositionPolicyProbe --odin <Sirenix> --unity <Unity.exe> --utils <Utils/Core> --serializables <Serializables> --player
+python tools/test_proposition_policy.py --workdir D:/Temp/PropositionPolicyProbe --odin <Sirenix> --unity <Unity.exe> --core <Core-package> --serialization <Serialization-package> --tooling <verified-UPM-root> --player
 ```
 
-Reviewer đọc `results.txt`, `picker-results.txt`, `player-results.txt`, log và receipt
-JSON trong workdir. Fixture kiểm PropertyTree/provider, cửa sổ ChoiceSearchWindow và
-callback thật, Undo/Redo/save-reload, graph External/cycle và Evaluate/count hiện có.
-Runner chép fixture vào assembly Runtime/Editor của bản chép và chỉ thêm reference
-Utils.Editor cho probe; package phát hành không chứa fixture hoặc reference thử này.
-Người nghiệm thu UI vẫn phải kiểm hit-test chuột, bố cục/DPI và phím Undo thật;
-batchmode dùng GUI context tổng hợp để gọi selector, không chứng minh thao tác desktop.
-Người phát hành vẫn kiểm dependency registry sau khi Serializables 2.1.0 được served.
+The helper runs policy/provider, nested graph, evaluation/count and compilation probes. The optional `--picker` probe needs a separately authorized guarded graphics host and is not included by default. The retired engine-internal transient-window shim is removed. The older picker probe still uses private Odin/Core test bindings; treat it as unverified on current dependencies until that focused GUI acceptance is authorized. Callback assertions do not prove native pixels, hit bounds or keyboard Undo.
+
+Retain results.txt, picker-results.txt when selected, player-results.txt, logs and JSON command receipts. Tests add the Core.Editor reference only to the disposable copy; release payloads must not gain fixture references. Follow the pinned release workflow: review exact source, dependency closure, dry-run archive and required acceptance before authorized remote publication. PR/push lint is read-only and receives no secrets. Infrastructure is export-ignored.

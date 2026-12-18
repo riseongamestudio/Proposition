@@ -1,39 +1,43 @@
-# Tích hợp và mở rộng mệnh đề
+# Integrating and extending propositions
 
 [← RiseOn.Proposition](../README.md)
 
-## Chọn cách lưu
+## Choose a storage type
 
-Người viết component nhận một mệnh đề dùng `[SerializeReference] IProposition`.
-Người nhận nhiều mệnh đề dùng `ListSerRef<IProposition>` để từng phần tử có ô chọn
-type riêng; xem [lý do dùng ListSerRef](https://github.com/riseongamestudio/Serialization/blob/main/Runtime/SerRef/README.md#vì-sao-dùng-listserreft).
-Người cần bọc một mệnh đề ở vị trí không gắn được attribute, như tham số kiểu của
-container, dùng `SerRef<IProposition>`.
+Use `[SerializeReference] IProposition` for a component field that holds one
+proposition. Use `ListSerRef<IProposition>` for a list with a separate type picker
+for each element. Use `SerRef<IProposition>` when a wrapper is needed in a position
+where field attributes cannot be applied, such as a container's type argument.
+See the [SerRef guide](https://github.com/riseongamestudio/Serialization/blob/main/Runtime/SerRef/README.md).
 
-## Mở rộng
+## Extend the tree
 
-Người viết mệnh đề lá kế thừa `Proposition`; người viết phép nối cài `IConnective`.
-Mỗi lớp cụ thể phải tự gắn `[Serializable]`, kể cả lớp rỗng đóng một generic, vì
-attribute này không kế thừa. Người muốn nhãn gọn trong ô chọn type gắn thêm
-`[TypeRegistryItem("Tên")]`.
+Derive custom leaf propositions from `Proposition`; implement `IConnective` for a
+custom connective. Apply `[Serializable]` to every concrete managed class,
+including an empty class that closes a generic type: the attribute is not
+inherited. Add `[TypeRegistryItem("Name")]` for a concise type-picker label.
 
-Người muốn component hoặc asset riêng tham gia cây cài thẳng `IProposition` lên
-`MonoBehaviour` hoặc `ScriptableObject`, rồi tham chiếu tới nó bằng `External`.
+To use a custom component or asset as a tree source, implement `IProposition`
+directly on a `MonoBehaviour` or `ScriptableObject`, then reference it through
+`External`.
 
-## Bảo toàn dữ liệu đã lưu
+## Preserve saved data
 
-Người đổi tên lớp, namespace hoặc assembly phải chuyển type identity trong scene,
-prefab và asset của project tiêu thụ, gồm cả prefab override, rồi kiểm save/load.
-Đổi nhãn `[TypeRegistryItem]` không đổi type identity. Không thêm attribute migration
-vào pack để giữ tên cũ.
+Renaming a class, namespace or assembly changes its managed-reference type
+identity. Migrate that identity in the consuming project's scenes, prefabs and
+assets, including prefab overrides, then verify saving and loading. Changing a
+`[TypeRegistryItem]` label does not change the type identity. The package does not
+provide migration attributes or compatibility aliases to retain old names.
 
-Người nhân bản phần tử managed reference cần kiểm xem hai ô có đang dùng chung một
-instance không. Muốn hai mệnh đề độc lập thì thêm phần tử mới và chọn type riêng;
-xem [luật SerializeReference](https://github.com/riseongamestudio/Serialization/blob/main/Runtime/SerRef/README.md#luật-của-serializereference).
+When duplicating a managed-reference element, check whether both fields refer to
+the same instance. To create independent propositions, add a new element and
+select its type separately. For the underlying storage mechanism, see the
+[SerRef guide](https://github.com/riseongamestudio/Serialization/blob/main/Runtime/SerRef/README.md).
 
-## Kiểm cấu hình trước khi chạy
+## Check configuration before evaluation
 
-Người dựng cây cần điền đủ connective, operand và nguồn của `Not`/`External`.
-`[Required]` chỉ đánh dấu trong Inspector; cấu hình trống có thể ném
-`NullReferenceException` khi nhánh đó được evaluate. Người viết mệnh đề giữ truy
-vấn thuần và [kiểm đủ nhánh](Concretes/README.md#kiểm-đủ-nhánh-khi-dựng-cây).
+Configure every formula's connective and operands, each `Not` child and each
+`External` source. `[Required]` marks missing values in the Inspector; it does not
+provide runtime validation. An incomplete branch can throw
+`NullReferenceException` when evaluated. Keep leaf queries free of side effects
+and [test all relevant branches](Concretes/README.md#test-all-relevant-branches).

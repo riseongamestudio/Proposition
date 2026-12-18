@@ -1,124 +1,185 @@
-# Lịch sử thay đổi
+# Change log
 
-Mọi thay đổi đáng kể của `com.riseon.proposition` được ghi ở đây. Định dạng theo
-[Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo
-[Semantic Versioning](https://semver.org/lang/vi/).
+Significant changes to Proposition are recorded here, following
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+[Semantic Versioning](https://semver.org/). Historical entries retain the package,
+namespace and assembly names used by those releases.
 
-## [Unreleased]
+## [4.0.4] - 2026-12-18
+
+### Fixed
+
+- Restore the read-only `PropositionSO.Proposition` accessor consumed by Debug
+  5.0.6 and later. The serialized field, asset GUID and managed-reference
+  format remain unchanged.
+
+## [4.0.3] - 2026-12-18
+
+### Fixed
+
+- Restore the `PropositionSO` asset holder that is part of the documented public
+  API and required by the editor tree validator. Preserve its existing asset GUID
+  while using the current `RiseOn.Proposition` namespace and Serialization 5
+  managed-reference format.
+
+## [4.0.2] - 2026-12-18
+
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
+## [3.0.0] - 2026-12-16
+
+### Changed
+
+- Breaking rename: replace `com.riseon.proposition` with
+  `com.riseon.proposition`. Use namespace `RiseOn.Proposition` and update assembly
+  references from `RiseOn.Proposition`, `RiseOn.Proposition.Editor` and
+  `RiseOn.Proposition.Requirements` to their `RiseOn.Proposition` equivalents.
+  Update any affected RiseOn settings/resource paths to the singular names as
+  part of the migration. No compatibility aliases are provided.
+- The current dependency is `com.riseon.serialization` 4.0.0. Migrate saved
+  managed-reference type identities in scenes, prefabs and assets, including
+  prefab overrides, and verify save/load; see the
+  [migration guide](Runtime/README.md#preserve-saved-data).
 
 ## [2.1.2] - 2026-12-09
 
-- Dev cài Serializables tối thiểu 3.0.1; heading lịch sử xác nhận bản đã phát hành.
+- Require Serializables 3.0.1 or later. The release heading identifies the
+  published version.
 
 ## [2.1.1] - 2026-12-07
 
 ### 2.1.1
 
-- Dev cài dependency tối thiểu đã kiểm cùng pack: `com.riseon.serialization` 3.0.0.
-- Người bảo trì giữ `.meta` của tooling ngoài Git theo PackageTemplate; metadata của asset trong package vẫn được theo dõi.
+- Require the tested minimum dependency, `com.riseon.serialization` 3.0.0.
+- Keep external tooling's `.meta` files out of Git, following PackageTemplate.
+  Continue tracking metadata for assets within the package.
 
 ## [2.1.0] - 2026-12-04
 
-### Thêm
+### Added
 
-- Dev dịch cây sang code dùng accessors chỉ đọc Connective/Operands, Proposition,
-  Source và Count; collection không có setter. Thay đổi additive dự kiến minor
-  2.1.0 cùng bộ lọc type đang ở Unreleased; Evaluate giữ nguyên.
+- Read-only `Connective`/`Operands`, `Proposition`, `Source` and `Count` accessors
+  for translating trees into code. Collections have no setter. At the time of
+  this entry, the additive accessor change and type filter were planned together
+  for minor version 2.1.0 under Unreleased. `Evaluate()` behavior is unchanged.
+- `AllowedPropositionTypes` on root fields restricts a proposition tree to
+  concrete types or marker interfaces. Type pickers inherit the policy through
+  `Formula` and `Not`; the choice of connective remains unrestricted.
+- Inspector errors at the policy field identify disallowed existing nodes,
+  including content referenced through `External` in `PropositionSO` or
+  `PropositionComp`, with node and holder paths. Shared graphs and cycles are
+  checked without calling `Evaluate()` or modifying data.
 
-- Dev dùng `AllowedPropositionTypes` tại field gốc để giới hạn concrete type hoặc
-  marker cho cây mệnh đề; bộ chọn kế thừa policy qua Formula/Not, giữ phép nối tự do.
-- Người dựng cây nhận lỗi tại field có policy cho node cũ sai và nội dung External
-  trong PropositionSO/PropositionComp, kèm đường node/holder; kiểm graph dùng chung
-  và cycle không gọi Evaluate hoặc sửa dữ liệu.
+### Upgrade
 
-### Nâng cấp
-
-- Người nâng package cài Serializables tối thiểu **2.1.0** trước Propositions;
-  dependency này kéo Utils tối thiểu **4.0.2**. Dev chỉ thêm attribute vào field cần
-  giới hạn, khai rõ Formula/Not/True/False/External nếu muốn dùng, rồi sửa node cũ
-  theo thông báo Inspector. Caller Evaluate, tên key serialize và GUID giữ nguyên.
-
+- Install Serializables **2.1.0** or later before Propositions; it requires Utils
+  **4.0.2** or later. Add the attribute only to fields that need restrictions.
+  Explicitly allow `Formula`, `Not`, `True`, `False` and `External` if needed, then
+  fix existing nodes reported by the Inspector. Calls to `Evaluate()`, serialized
+  key names and GUIDs are unchanged.
 
 ## [2.0.2] - 2026-12-03
 
-### Sửa
+### Fixed
 
-- Người bảo trì dùng cùng revision tooling cho launcher, lint và release; validator kiểm meta/GUID ở gốc plugin `.androidlib`.
+- Use the same tooling revision for the launcher, lint and release. Validate
+  metadata and GUIDs at `.androidlib` plugin roots.
 
-### Đồng bộ chung
+### Tooling alignment
 
-- Người bảo trì dùng launcher, checklist và workflow lint/release cùng revision UPM có kiểm SHA/digest. Dev chạy `python tools/riseon.py check` theo CONTRIBUTING; repo nguồn giữ tooling ngoài archive package.
+- Align the launcher, checklist and lint/release workflows to one UPM revision
+  with SHA and digest verification. Run `python tools/riseon.py check` as described
+  in CONTRIBUTING; retain tooling in the source repository and exclude it from
+  the package archive.
+- Include the source repository in package metadata and use the correct manifest
+  version in the README installation example. Verify C# byte identity across the
+  working tree, Git blobs and archive before publishing. Keep the version
+  unchanged until release.
 
-- Người dùng tra repository nguồn từ metadata package và cài đúng version của manifest trong ví dụ README. Người bảo trì kiểm bytes C# trong worktree, Git blob và archive trước khi phát hành; version giữ nguyên tới bước phát hành.
+### Fixed
 
-### Sửa
+- Apply Odin's `MinValue(0)` to the `count` field in At Least and At Most, preserving
+  the field name, saved values, `Evaluate()` API and connective semantics.
+- Focus child READMEs on integration, branch testing and shared trees instead of
+  repeating the API list. Make the quick-start example self-contained with the
+  required classes and namespaces.
+- Add repository metadata, C# byte conventions and shared lint pinned to one
+  revision for checking the working tree, Git blobs and archive.
 
-- Người dựng cây dùng trường `count` của At Least và At Most với `MinValue(0)` của
-  Odin; giữ tên field, giá trị đã lưu, API `Evaluate()` và ngữ nghĩa phép nối.
-- Người đọc README con tập trung vào cách tích hợp, kiểm nhánh và chia sẻ cây;
-  bỏ bảng liệt kê lại API. Ví dụ khởi đầu tự có đủ lớp và namespace để biên dịch.
-- Người bảo trì có metadata repository, quy ước bytes C# và lint chung được pin
-  cùng revision để kiểm worktree, Git blob và archive.
+### Changed
 
-### Đổi
-
-- Người nâng package cài Serializables tối thiểu **2.0.0**, kéo Utils tối thiểu
-  **3.0.0** theo dependency của Serializables. Đọc CHANGELOG của hai dependency để
-  chuyển API bị bỏ; code chỉ dùng Propositions không cần đổi lời gọi `Evaluate()`
-  hay dữ liệu cây. Người dùng trực tiếp `[FlattenSingleKey]` bỏ attribute này;
-  người viết Editor tool không tham chiếu hai Odin resolver đã chuyển internal.
+- Require Serializables **2.0.0** or later, which requires Utils **3.0.0** or later.
+  Read both dependency changelogs to migrate removed APIs. Code using only
+  Propositions needs no changes to `Evaluate()` calls or tree data. Remove direct
+  uses of `[FlattenSingleKey]`; Editor tools must stop referencing the two Odin
+  resolvers that became internal.
 
 ## [2.0.1] - 2026-11-20
 
-### Đổi
+### Changed
 
-- Cần Unity 6000.3, bản đang dùng để phát triển: `package.json` ghi `unity`, nên Package
-  Manager không cài pack vào project Unity cũ hơn.
-- Phụ thuộc RiseOn lên bản phát hành cùng đợt: `com.riseon.serialization` 1.0.5.
+- Require Unity 6000.3, the development version. The `unity` field in `package.json`
+  prevents Package Manager from installing the package in older Unity projects.
+- Update the RiseOn dependency to the corresponding release:
+  `com.riseon.serialization` 1.0.5.
 
 ## [2.0.0] - 2026-11-20
 
-### Đổi
+### Changed
 
-- `PropositionNot.proposition` lưu bằng `[SerializeReference]` trực tiếp thay vì `SerRef<IProposition>`,
-  như mọi field giữ một mệnh đề. Dữ liệu `Not` đã lưu không đọc được nữa: trong scene, prefab và asset,
-  bỏ một tầng `value:` dưới `proposition:` (`proposition:` → `value:` → `rid:` thành `proposition:` → `rid:`),
-  hoặc chọn lại mệnh đề trong Inspector.
-- `PropositionComp` và `PropositionSO` thôi là lớp nền trừu tượng: mỗi cái giữ một mệnh đề bất kỳ
-  (`[SerializeReference]`), để dùng chung qua `External` mà không phải bọc trong `Formula`.
+- Store `PropositionNot.proposition` directly with `[SerializeReference]` instead
+  of `SerRef<IProposition>`, matching other fields that hold a single proposition.
+  Existing `Not` data is no longer readable without migration. In scenes, prefabs
+  and assets, remove the `value:` layer below `proposition:`
+  (`proposition:` → `value:` → `rid:` becomes `proposition:` → `rid:`), or select the
+  proposition again in the Inspector.
+- `PropositionComp` and `PropositionSO` are no longer abstract base classes. Each
+  holds an arbitrary proposition through `[SerializeReference]`, so it can be
+  shared through `External` without wrapping it in a `Formula`.
 
-### Bỏ
+### Removed
 
-- `PropositionFormulaComp`, `PropositionFormulaSO`: thay bằng `PropositionComp`, `PropositionSO`. Component và
-  asset cũ mất script; tạo `PropositionComp` hay `PropositionSO` mới rồi dựng lại cây (Formula cũ đặt ở gốc).
-- Component hay asset kế thừa `PropositionComp`, `PropositionSO` để tự làm mệnh đề: cài thẳng `IProposition`.
+- Replace `PropositionFormulaComp` and `PropositionFormulaSO` with
+  `PropositionComp` and `PropositionSO`. Existing components and assets lose their
+  script reference. Create a new holder and rebuild the tree, placing the old
+  `Formula` at its root.
+- Custom proposition components and assets that previously inherited from
+  `PropositionComp` or `PropositionSO` must implement `IProposition` directly.
 
 ## [1.0.3] - 2026-09-25
 
-### Sửa
+### Fixed
 
-- Pack tự dùng Odin nên có assembly `RiseOn.Proposition.Requirements` của riêng nó: thiếu Odin Inspector,
-  hoặc thiếu define `ODIN_INSPECTOR` ở nền tảng đang chọn, thì báo một lỗi nói rõ pack này cần Odin.
+- Add the package's own `RiseOn.Proposition.Requirements` assembly because it
+  uses Odin directly. Missing Odin Inspector, or a missing `ODIN_INSPECTOR` define
+  on the selected platform, now produces an error explaining that the package
+  requires Odin.
 
 ## [1.0.2] - 2026-09-25
 
-### Sửa
+### Fixed
 
-- Các assembly dùng Odin có thêm `defineConstraints: ODIN_INSPECTOR`: thiếu Odin thì chúng
-  được bỏ qua, và lỗi giải thích nằm ở `RiseOn.Core.Requirements`.
-- Phụ thuộc tối thiểu `com.riseon.serialization` 1.0.1.
+- Add `defineConstraints: ODIN_INSPECTOR` to assemblies using Odin. Without Odin,
+  those assemblies are skipped and `RiseOn.Core.Requirements` provides the
+  explanatory error.
+- Require `com.riseon.serialization` 1.0.1 or later.
 
 ## [1.0.1] - 2026-09-25
 
-### Sửa
+### Fixed
 
-- `PropositionFormulaSO`, `PropositionFormulaComp`: Formula hiện thẳng trong Inspector, không còn nhãn bọc ngoài.
-- `PropositionFormulaComp` ẩn ô Script.
+- Display `Formula` directly in the Inspector for `PropositionFormulaSO` and
+  `PropositionFormulaComp`, without a wrapper label.
+- Hide the Script field on `PropositionFormulaComp`.
 
 ## [1.0.0] - 2026-09-23
 
-### Thêm
+### Added
 
-- `IProposition` và ba dạng lưu `Proposition`, `PropositionComp`, `PropositionSO`.
-- Mệnh đề có sẵn: `Formula` (And, Or, AtLeast, AtMost), `Not`, `True`, `False`, `External`.
-- `PropositionFormulaComp`, `PropositionFormulaSO` để dùng chung một Formula.
+- `IProposition` and three storage forms: `Proposition`, `PropositionComp` and
+  `PropositionSO`.
+- Built-in propositions: `Formula` (And, Or, AtLeast, AtMost), `Not`, `True`,
+  `False` and `External`.
+- `PropositionFormulaComp` and `PropositionFormulaSO` for sharing a `Formula`.
+
+
