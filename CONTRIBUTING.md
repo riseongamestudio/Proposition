@@ -1,6 +1,6 @@
 # Contributing to Proposition
 
-Authors and reviewers follow the [RiseOn rules](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/CONTRIBUTING.md). Python 3.11+ is required. Tooling is pinned to `3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1`; the launcher verifies its digest. Review tooling changes before updating each caller through the official updater. Verify public availability before release.
+Authors and reviewers follow the [RiseOn rules](https://github.com/riseongamestudio/upm/blob/f1e29294282e631523e2fdf76ae2eb377dcba9ce/CONTRIBUTING.md). Python 3.11+ is required. Tooling is pinned to `f1e29294282e631523e2fdf76ae2eb377dcba9ce`; the launcher verifies its digest. Review tooling changes before updating each caller through the official updater. Verify public availability before release.
 
 ```text
 python tools/riseon.py bootstrap
